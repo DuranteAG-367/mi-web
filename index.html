@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Wars | Universo Expandido</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pathway+Gothic+One&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <div class="logo">
+            <h2>STAR WARS</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#facciones">Facciones</a></li>
+            <li><a href="#personajes">Personajes</a></li>
+            <li><a href="#naves">Naves</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="burger" id="burger-menu">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </nav>
+
+    <!-- Sección Hero (Inicio) -->
+    <header id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">ELIGE TU<br>DESTINO</h1>
+            <p class="fade-in">La galaxia está en guerra. Descubre los caminos de la Fuerza, pilota naves legendarias y decide de qué lado estarás en esta batalla épica.</p>
+            <a href="#facciones" class="btn fade-in">Comenzar Aventura</a>
+        </div>
+    </header>
+
+    <!-- NUEVA SECCIÓN: Facciones (Split Screen) -->
+    <section id="facciones" class="split-section">
+        <div class="side light">
+            <div class="side-content scroll-reveal">
+                <h2>El Lado Luminoso</h2>
+                <p>Paz, serenidad y conocimiento. Los Jedi utilizan la Fuerza para el conocimiento y la defensa, nunca para el ataque.</p>
+                <a href="#" class="btn btn-outline">Unirse a los Jedi</a>
+            </div>
+        </div>
+        <div class="side dark">
+            <div class="side-content scroll-reveal">
+                <h2>El Lado Oscuro</h2>
+                <p>Pasión, poder y victoria. Los Sith canalizan sus emociones más intensas para dominar la Fuerza y destruir a sus enemigos.</p>
+                <a href="#" class="btn btn-outline red">Unirse a los Sith</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Personajes (Mejorada) -->
+    <section id="personajes" class="section-dark">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Leyendas de la Galaxia</h2>
+            <div class="cards-grid">
+                <div class="card scroll-reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1608346128025-1896b97a6fa7?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Darth Vader</h3>
+                        <p>Anteriormente el Caballero Jedi Anakin Skywalker, cayó al Lado Oscuro y se convirtió en el principal ejecutor del Imperio Galáctico.</p>
+                        <a href="#" class="card-btn">Ver archivo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="card scroll-reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1596751303335-ca4b13d4c5c2?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Luke Skywalker</h3>
+                        <p>Un granjero de Tatooine que se elevó desde orígenes humildes para convertirse en uno de los Jedi más grandes de la historia.</p>
+                        <a href="#" class="card-btn">Ver archivo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="card scroll-reveal">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1618331835717-801e976710b2?auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Mandaloriano</h3>
+                        <p>Un cazarrecompensas solitario que se abre paso por los bordes exteriores de la galaxia, protegiendo a una cría misteriosa.</p>
+                        <a href="#" class="card-btn">Ver archivo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Cita Memorable -->
+    <section class="quote-section">
+        <div class="quote-content scroll-reveal">
+            <i class="fas fa-quote-left"></i>
+            <blockquote>El miedo es el camino hacia el Lado Oscuro. El miedo lleva a la ira, la ira lleva al odio, el odio lleva al sufrimiento.</blockquote>
+            <cite>— Maestro Yoda</cite>
+        </div>
+    </section>
+
+    <!-- NUEVA SECCIÓN: Naves Icónicas (Layout en ZigZag) -->
+    <section id="naves" class="section-gray">
+        <div class="container">
+            <h2 class="section-title scroll-reveal">Ingeniería Estelar</h2>
+            
+            <!-- Fila 1 -->
+            <div class="zigzag-row scroll-reveal">
+                <div class="zz-img" style="background-image: url('https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="zz-text">
+                    <h3>Halcón Milenario</h3>
+                    <p>Aunque parece chatarra, el Halcón es una de las naves más rápidas de la galaxia. Su hiperimpulsor trucado la hace capaz de superar a los destructores estelares del Imperio. Es el pedazo de chatarra más veloz que jamás verás.</p>
+                    <ul class="stats">
+                        <li><strong>Fabricante:</strong> Corporación de Ingeniería Corelliana</li>
+                        <li><strong>Clase:</strong> Carguero ligero YT-1300</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Fila 2 (Invertida) -->
+            <div class="zigzag-row reverse scroll-reveal">
+                <div class="zz-img" style="background-image: url('https://images.unsplash.com/photo-1478479405421-ce83c92fb3ba?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="zz-text">
+                    <h3>Caza TIE</h3>
+                    <p>El símbolo inconfundible de la flota Imperial. Estos cazas monoplaza carecen de escudos deflectores, sacrificando la defensa por una velocidad y maniobrabilidad asombrosas gracias a sus motores gemelos de iones.</p>
+                    <ul class="stats">
+                        <li><strong>Fabricante:</strong> Sistemas de Flotas Sienar</li>
+                        <li><strong>Armamento:</strong> Cañones láser gemelos L-s1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="footer-content scroll-reveal">
+            <div class="footer-logo">STAR WARS</div>
+            <div class="socials">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Términos de uso</a>
+                <a href="#">Política de privacidad</a>
+                <a href="#">Acerca de Lucasfilm</a>
+            </div>
+            <p>&copy; 2024 Lucasfilm Ltd. Creado con fines educativos.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

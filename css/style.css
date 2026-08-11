@@ -1,0 +1,563 @@
+/* Variables y Configuración Básica */
+:root {
+    --sw-yellow: #FFE81F;
+    --sw-red: #ff3333;
+    --sw-blue: #33ccff;
+    --dark-bg: #000000;
+    --gray-bg: #0a0a0a;
+    --light-gray: #1a1a1a;
+    --text-light: #ffffff;
+    --text-muted: #aaaaaa;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo, .footer-logo {
+    font-family: 'Pathway Gothic One', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Navegación */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    transition: background-color 0.4s ease, padding 0.4s ease;
+}
+
+nav.scrolled {
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 1rem 5%;
+    border-bottom: 1px solid #333;
+    backdrop-filter: blur(10px);
+}
+
+.logo h2 {
+    color: var(--sw-yellow);
+    font-size: 2.2rem;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 2rem;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--sw-yellow);
+}
+
+/* Menú Hamburguesa (Móvil) */
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--text-light);
+    margin: 5px;
+    transition: all 0.3s ease;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: 12px 35px;
+    border: 2px solid var(--sw-yellow);
+    background-color: transparent;
+    color: var(--sw-yellow);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    background-color: var(--sw-yellow);
+    color: var(--dark-bg);
+    box-shadow: 0 0 20px rgba(255, 232, 31, 0.6);
+}
+
+.btn-outline.red {
+    border-color: var(--sw-red);
+    color: var(--sw-red);
+}
+.btn-outline.red:hover {
+    background-color: var(--sw-red);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 51, 51, 0.6);
+}
+
+.btn-outline {
+    border-color: var(--sw-blue);
+    color: var(--sw-blue);
+}
+.btn-outline:hover {
+    background-color: var(--sw-blue);
+    color: white;
+    box-shadow: 0 0 20px rgba(51, 204, 255, 0.6);
+}
+
+/* Sección Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.8)), 
+                url('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 6rem;
+    color: var(--sw-yellow);
+    margin-bottom: 20px;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(255, 232, 31, 0.4);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 650px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+/* Utilidades generales */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 5%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3.5rem;
+    color: var(--sw-yellow);
+    margin-bottom: 60px;
+}
+
+/* NUEVA SECCIÓN: Facciones (Split) */
+.split-section {
+    display: flex;
+    min-height: 60vh;
+}
+
+.side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: flex 0.5s ease;
+}
+
+.side:hover {
+    flex: 1.2; /* El lado seleccionado se hace un poco más ancho */
+}
+
+.side::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: 1;
+    background-position: center;
+    background-size: cover;
+    transition: transform 0.5s ease;
+}
+
+.side:hover::before {
+    transform: scale(1.05);
+}
+
+.side.light::before {
+    background-image: url('https://images.unsplash.com/photo-1537420327992-d6e192287183?auto=format&fit=crop&w=800&q=80');
+}
+.side.light::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8));
+    z-index: 2;
+}
+
+.side.dark::before {
+    background-image: url('https://images.unsplash.com/photo-1549887552-cb1071d3e5ca?auto=format&fit=crop&w=800&q=80');
+}
+.side.dark::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9));
+    z-index: 2;
+}
+
+.side-content {
+    position: relative;
+    z-index: 3;
+    max-width: 400px;
+}
+
+.side-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.side.light h2 { color: var(--sw-blue); }
+.side.dark h2 { color: var(--sw-red); }
+
+.side-content p {
+    color: #ddd;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Sección Personajes */
+.section-dark {
+    background-color: var(--gray-bg);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.card {
+    background-color: var(--light-gray);
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: transform 0.4s ease, border-color 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--sw-yellow);
+}
+
+.card-img {
+    height: 250px;
+    background-position: center;
+    background-size: cover;
+    border-bottom: 2px solid #333;
+}
+
+.card:hover .card-img {
+    border-bottom: 2px solid var(--sw-yellow);
+}
+
+.card-content {
+    padding: 30px 20px;
+}
+
+.card-content h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+.card-btn {
+    color: var(--sw-yellow);
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-btn i {
+    transition: transform 0.3s;
+}
+
+.card-btn:hover i {
+    transform: translateX(5px);
+}
+
+/* NUEVA SECCIÓN: Cita (Quote) */
+.quote-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f41?auto=format&fit=crop&w=1200&q=80') center/cover fixed;
+    padding: 100px 20px;
+    text-align: center;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+}
+
+.quote-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.quote-content i {
+    font-size: 3rem;
+    color: var(--sw-yellow);
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+blockquote {
+    font-size: 2.5rem;
+    font-family: 'Pathway Gothic One', sans-serif;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+}
+
+cite {
+    font-size: 1.2rem;
+    color: var(--sw-yellow);
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* NUEVA SECCIÓN: Naves (ZigZag) */
+.section-gray {
+    background-color: var(--dark-bg);
+}
+
+.zigzag-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 80px;
+    gap: 50px;
+}
+
+.zigzag-row.reverse {
+    flex-direction: row-reverse;
+}
+
+.zz-img {
+    flex: 1;
+    height: 400px;
+    background-position: center;
+    background-size: cover;
+    border-radius: 5px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    position: relative;
+}
+
+.zz-img::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border: 1px solid rgba(255, 232, 31, 0.2);
+    border-radius: 5px;
+}
+
+.zz-text {
+    flex: 1;
+}
+
+.zz-text h3 {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.zz-text p {
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.stats {
+    list-style: none;
+    border-left: 3px solid var(--sw-yellow);
+    padding-left: 15px;
+}
+
+.stats li {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.stats strong {
+    color: var(--sw-yellow);
+}
+
+/* Footer */
+footer {
+    background-color: #050505;
+    padding: 60px 20px 30px;
+    text-align: center;
+    border-top: 1px solid #222;
+}
+
+.footer-logo {
+    font-size: 3rem;
+    color: var(--sw-yellow);
+    margin-bottom: 20px;
+}
+
+.socials {
+    margin-bottom: 30px;
+}
+
+.socials a {
+    color: var(--text-muted);
+    font-size: 1.5rem;
+    margin: 0 15px;
+    transition: color 0.3s, transform 0.3s;
+    display: inline-block;
+}
+
+.socials a:hover {
+    color: var(--sw-yellow);
+    transform: translateY(-3px);
+}
+
+.footer-links {
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+footer p {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+/* Clases para animaciones de Scroll (JS) */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media screen and (max-width: 968px) {
+    .split-section {
+        flex-direction: column;
+    }
+    .side {
+        padding: 80px 20px;
+    }
+    .zigzag-row, .zigzag-row.reverse {
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    .zz-img {
+        width: 100%;
+        height: 300px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .nav-links {
+        position: fixed;
+        right: 0;
+        height: 100vh;
+        top: 0;
+        background-color: rgba(0, 0, 0, 0.98);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        transform: translateX(100%);
+        transition: transform 0.5s ease-in-out;
+    }
+
+    .nav-links li {
+        margin: 2rem 0;
+    }
+
+    .nav-active {
+        transform: translateX(0%);
+    }
+
+    .burger {
+        display: block;
+        z-index: 101;
+    }
+
+    .hero-content h1 {
+        font-size: 4rem;
+    }
+    
+    blockquote {
+        font-size: 1.8rem;
+    }
+}
+
+/* Animaciones del Menú Hamburguesa */
+.toggle .line1 {
+    transform: rotate(-45deg) translate(-5px, 6px);
+    background-color: var(--sw-yellow);
+}
+.toggle .line2 {
+    opacity: 0;
+}
+.toggle .line3 {
+    transform: rotate(45deg) translate(-5px, -6px);
+    background-color: var(--sw-yellow);
+}
